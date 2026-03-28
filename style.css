@@ -1,0 +1,257 @@
+:root {
+  --cream: #f5f0e8;
+  --warm-white: #faf8f4;
+  --gold: #c9a96e;
+  --gold-light: #e8d4a8;
+  --deep-brown: #2c1f14;
+  --mid-brown: #5c3d2e;
+  --rose: #d4a5a0;
+  --text-body: #4a3728;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--warm-white);
+  color: var(--deep-brown);
+  font-family: 'Cormorant Garamond', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.4;
+}
+
+/* Background ornament */
+.bg-circle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-circle--1 {
+  width: 600px; height: 600px;
+  top: -150px; right: -150px;
+  background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+}
+.bg-circle--2 {
+  width: 400px; height: 400px;
+  bottom: -100px; left: -100px;
+  background: radial-gradient(circle, rgba(212,165,160,0.10) 0%, transparent 70%);
+}
+
+/* Main layout */
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  gap: 0;
+}
+
+/* Salon name */
+.salon-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 10vw, 110px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--deep-brown);
+  text-align: center;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.4s;
+}
+.salon-name em {
+  font-style: italic;
+  color: var(--mid-brown);
+  display: block;
+}
+
+/* Subtitle */
+.salon-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(13px, 2vw, 18px);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-brown);
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.6s;
+}
+
+/* Links container */
+.links-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.8s;
+}
+
+/* Section label above links */
+.links-label {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+
+/* Link button style */
+.link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px 22px;
+  background: transparent;
+  border: 1px solid rgba(201,169,110,0.35);
+  border-radius: 2px;
+  color: var(--deep-brown);
+  text-decoration: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.link-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(212,165,160,0.08));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.link-btn:hover::before { opacity: 1; }
+.link-btn:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(44, 31, 20, 0.08);
+}
+.link-btn .btn-icon {
+  font-size: 18px;
+  opacity: 0.7;
+}
+.link-btn .btn-label {
+  flex: 1;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+}
+.link-btn .btn-arrow {
+  font-size: 14px;
+  opacity: 0.4;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.link-btn:hover .btn-arrow {
+  transform: translateX(4px);
+  opacity: 0.8;
+}
+
+/* Primary link */
+.link-btn--primary {
+  background: var(--deep-brown);
+  border-color: var(--deep-brown);
+  color: var(--cream);
+}
+.link-btn--primary::before {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(201,169,110,0.1));
+}
+.link-btn--primary:hover {
+  background: var(--mid-brown);
+  border-color: var(--mid-brown);
+  box-shadow: 0 8px 28px rgba(44, 31, 20, 0.22);
+}
+.link-btn--primary .btn-arrow { color: var(--gold-light); }
+
+/* Bottom */
+.divider-bottom {
+  margin-top: 44px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 1s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.divider-bottom .line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.address {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--mid-brown);
+  opacity: 0.6;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+
+/* HP kecil (s/d 480px) */
+@media (max-width: 480px) {
+  main { padding: 60px 20px; }
+  .links-section { max-width: 100%; }
+  .link-btn { padding: 14px 18px; }
+  .link-btn .btn-label { font-size: 11px; letter-spacing: 0.15em; }
+  .address { font-size: 10px; letter-spacing: 0.08em; }
+}
+
+/* Tablet (481px – 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  main { padding: 80px 40px; }
+  .links-section { max-width: 420px; }
+  .link-btn { padding: 16px 24px; }
+}
+
+/* Tablet besar / laptop kecil (769px – 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  main { padding: 80px 60px; }
+  .links-section { max-width: 460px; }
+  .link-btn { padding: 17px 28px; }
+  .link-btn .btn-label { font-size: 13px; }
+}
+
+/* Laptop / desktop (1025px ke atas) */
+@media (min-width: 1025px) {
+  main { padding: 100px 80px; }
+  .links-section { max-width: 500px; gap: 14px; }
+  .link-btn { padding: 18px 32px; }
+  .link-btn .btn-label { font-size: 13px; letter-spacing: 0.22em; }
+  .bg-circle--1 { width: 800px; height: 800px; }
+  .bg-circle--2 { width: 500px; height: 500px; }
+}
